@@ -64,7 +64,7 @@
         .header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 50px 24px 24px;
+            padding: 85px 24px 24px;
             position: relative;
             border-radius: 0 0 24px 24px;
             box-shadow: 0 4px 20px rgba(118, 75, 162, 0.2);
@@ -73,32 +73,39 @@
 
         .back-btn {
             position: absolute;
-            top: 20px;
-            left: 20px;
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(8px);
-            color: white;
-            padding: 10px 16px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 600;
-            z-index: 20;
-            cursor: pointer;
-            transition: all 0.2s;
+            top: 25px;
+            left: 12px;
+            background: #ffffff;
+            color: #764ba2;
+            padding: 0 18px 0 12px;
+            height: 45px;
+            border-radius: 14px;
             display: flex;
             align-items: center;
-            gap: 6px;
+            justify-content: center;
+            gap: 8px;
+            z-index: 100;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            border: none;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .back-btn svg {
+            width: 20px;
+            height: 20px;
         }
 
         .back-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: translateY(-1px);
+            transform: translateX(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
         }
 
         .back-btn:active {
-            background: rgba(255, 255, 255, 0.4);
-            transform: scale(0.95);
+            transform: scale(0.9);
         }
 
         .header h1 {
@@ -627,11 +634,10 @@
         }
 
         .bottom-nav {
-            position: fixed;
+            position: absolute;
             bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 375px;
+            left: 0;
+            width: 100%;
             background: white;
             display: flex;
             justify-content: space-around;
@@ -1151,51 +1157,52 @@
 
         .sos-btn {
             position: absolute;
-            bottom: 100px;
+            bottom: 110px;
             right: 20px;
-            width: 64px;
-            height: 64px;
-            background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #ff0844 0%, #ff4b2b 100%);
             border-radius: 50%;
-            display: flex;
+            display: none;
+            /* Hidden on splash */
             align-items: center;
             justify-content: center;
             color: white;
-            font-family: 'Segoe UI', sans-serif;
-            font-weight: 900;
-            font-size: 18px;
-            letter-spacing: 0.5px;
-            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.5),
-                inset 0 2px 4px rgba(255, 255, 255, 0.3);
-            z-index: 1000;
+            font-size: 28px;
+            box-shadow: 0 10px 30px rgba(255, 8, 68, 0.5);
+            z-index: 2000;
             cursor: pointer;
-            border: 2px solid rgba(255, 255, 255, 0.1);
-            animation: pulseSOS 2s infinite;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            border: 4px solid white;
+            animation: sosGlow 2s infinite;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         .sos-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 12px 30px rgba(220, 38, 38, 0.6),
-                inset 0 2px 4px rgba(255, 255, 255, 0.4);
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 15px 40px rgba(255, 8, 68, 0.6);
         }
 
         .sos-btn:active {
-            transform: scale(0.95);
+            transform: scale(0.9);
         }
 
-        @keyframes pulseSOS {
+        @keyframes sosGlow {
             0% {
-                box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+                box-shadow: 0 0 0 0 rgba(255, 8, 68, 0.7);
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
             }
 
             70% {
-                box-shadow: 0 0 0 20px rgba(220, 38, 38, 0);
+                box-shadow: 0 0 0 20px rgba(255, 8, 68, 0);
             }
 
             100% {
-                box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+                box-shadow: 0 0 0 0 rgba(255, 8, 68, 0);
+                transform: scale(1);
             }
         }
 
@@ -1291,7 +1298,7 @@
     <div class="phone-container">
         <div class="notification" id="notif"></div>
         <button class="sos-btn"
-            onclick="notify('🚨 SOS Alert Activated! Sending location to Security & Emergency Contacts...')">SOS</button>
+            onclick="notify('🚨 SOS Alert Activated! Sending location to Security & Emergency Contacts...')">🆘</button>
 
         <!-- Splash -->
         <div class="screen active" id="splash">
@@ -1367,7 +1374,13 @@
         <!-- Tracking -->
         <div class="screen" id="tracking">
             <div class="header">
-                <button class="back-btn" onclick="go('home')">← Back</button>
+                <button class="back-btn" onclick="go('home')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    <span>Back</span>
+                </button>
                 <h1>Bus A-12 Live 🚌</h1>
                 <p>Campus → Thirumangalam → Anna Nagar</p>
             </div>
@@ -1500,7 +1513,13 @@
         <!-- QR -->
         <div class="screen" id="qr">
             <div class="header">
-                <button class="back-btn" onclick="go('home')">← Back</button>
+                <button class="back-btn" onclick="go('home')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    <span>Back</span>
+                </button>
                 <h1>QR Check-in 📱</h1>
                 <p>Scan to mark attendance</p>
             </div>
@@ -1532,7 +1551,13 @@
         <!-- Insights -->
         <div class="screen" id="insights">
             <div class="header">
-                <button class="back-btn" onclick="go('home')">← Back</button>
+                <button class="back-btn" onclick="go('home')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    <span>Back</span>
+                </button>
                 <h1>Travel Insights 📊</h1>
                 <p>Your journey statistics</p>
             </div>
@@ -1597,7 +1622,13 @@
         <!-- Live Map -->
         <div class="screen" id="livemap">
             <div class="header">
-                <button class="back-btn" onclick="go('home')">← Back</button>
+                <button class="back-btn" onclick="go('home')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    <span>Back</span>
+                </button>
                 <h1>Live Map 🗺️</h1>
                 <p>All buses near you</p>
             </div>
@@ -1701,7 +1732,13 @@
         <!-- Alternatives -->
         <div class="screen" id="alternatives">
             <div class="header">
-                <button class="back-btn" onclick="go('tracking')">← Back</button>
+                <button class="back-btn" onclick="go('tracking')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    <span>Back</span>
+                </button>
                 <h1>Alternative Buses 🔄</h1>
                 <p>Other options for your route</p>
             </div>
@@ -1780,6 +1817,14 @@
                 screens[i].classList.remove('active');
             }
             document.getElementById(screen).classList.add('active');
+
+            // Show/Hide SOS button - hide on splash
+            var sosBtn = document.querySelector('.sos-btn');
+            if (screen === 'splash') {
+                sosBtn.style.display = 'none';
+            } else {
+                sosBtn.style.display = 'flex';
+            }
         }
 
         function setActiveNav(index) {
